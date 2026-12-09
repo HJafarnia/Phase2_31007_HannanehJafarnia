@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جزئیات مقاله</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        body { font-family: 'Vazirmatn', sans-serif; background-color: #f8f9fa; }
+        .sidebar { background-color: #fff; min-height: 100vh; box-shadow: -2px 0 10px rgba(0,0,0,0.05); }
+        .nav-link { color: #333; font-weight: 500; margin-bottom: 5px; border-radius: 8px; }
+        .nav-link:hover, .nav-link.active { background-color: #e9ecef; color: #0d6efd; }
+        .comment-box { background-color: #f1f3f5; border-radius: 8px; padding: 15px; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- سایدبار -->
+            <nav class="col-md-3 col-lg-2 d-md-block sidebar py-4">
+                <div class="position-sticky">
+                    <h5 class="text-center text-primary mb-4 fw-bold">📚 پنل کاربری</h5>
+                    <ul class="nav flex-column px-3">
+                        <li class="nav-item">
+                            <a class="nav-link" href="dashboard.html">داشبورد (فهرست مطالعه)</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="articles.html">مدیریت مقالات</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="../index.html">خروج از حساب</a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- محتوای اصلی -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+                
+                <!-- دکمه بازگشت -->
+                <div class="mb-4">
+                    <a href="articles.html" class="btn btn-outline-secondary btn-sm">← بازگشت به لیست مقالات</a>
+                </div>
+
+                <!-- کارت اطلاعات مقاله -->
+                <div class="card shadow-sm border-0 mb-4">
+                    <div class="card-body p-4">
+                        <h2 class="text-primary fw-bold mb-3" id="articleTitle">در حال بارگذاری...</h2>
+                        
+                        <div class="row mb-3 text-muted">
+                            <div class="col-md-6 mb-2">
+                                <strong>نویسندگان:</strong> <span id="articleAuthors"></span>
+                            </div>
+                            <div class="col-md-3 mb-2">
+                                <strong>سال انتشار:</strong> <span id="articleYear"></span>
+                            </div>
+                            <div class="col-md-3 mb-2">
+                                <strong>DOI:</strong> <span id="articleDoi"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <span class="badge bg-secondary p-2" id="articleCategory">دسته‌بندی</span>
+                        </div>
+
+                        <h5 class="fw-bold border-bottom pb-2">چکیده مقاله</h5>
+                        <p class="text-justify lh-lg" id="articleAbstract"></p>
+
+                        <div class="d-flex gap-2 mt-4">
+                            <a href="#" class="btn btn-primary" id="downloadLink">دانلود فایل PDF</a>
+                            <a href="#" class="btn btn-outline-info">مشاهده لینک اصلی</a>
+                           <button class="btn btn-success" id="addToReadingListBtn" onclick="addToReadingList()">
+    + افزودن به فهرست مطالعه
+</button> 
+                        </div>
+                    </div>
+                </div>
+
+                <!-- بخش خلاصه و یادداشت -->
+                <div class="row mb-4">
+                    <div class="col-md-6 mb-3">
+                        <div class="card shadow-sm border-0 h-100">
+                            <div class="card-header bg-white fw-bold text-success border-0 pb-0">خلاصه مقاله</div>
+                            <div class="card-body">
+                                <textarea class="form-control mb-2" rows="4" placeholder="خلاصه خود را اینجا بنویسید..." id="summaryText"></textarea>
+                                <button class="btn btn-success btn-sm" onclick="alert('خلاصه با موفقیت ذخیره شد (شبیه‌سازی)')">ذخیره خلاصه</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="card shadow-sm border-0 h-100">
+                            <div class="card-header bg-white fw-bold text-warning border-0 pb-0">یادداشت شخصی</div>
+                            <div class="card-body">
+                                <textarea class="form-control mb-2" rows="4" placeholder="یادداشت‌های شخصی شما (فقط برای شما قابل مشاهده است)..." id="noteText"></textarea>
+                                <button class="btn btn-warning btn-sm text-dark" onclick="alert('یادداشت با موفقیت ذخیره شد (شبیه‌سازی)')">ذخیره یادداشت</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- بخش نظرات -->
+                <div class="card shadow-sm border-0 mb-4">
+                    <div class="card-header bg-white fw-bold border-0 pt-3 pb-0">نظرات و بازخوردها</div>
+                    <div class="card-body">
+                        <div id="commentsList">
+                            <!-- نظرات اینجا لود میشن -->
+                        </div>
+                        
+                        <hr>
+                        <h6 class="fw-bold mb-3">ثبت نظر جدید</h6>
+                        <textarea class="form-control mb-2" rows="3" placeholder="نظر خود را درباره این مقاله بنویسید..." id="newCommentText"></textarea>
+                        <button class="btn btn-primary btn-sm" id="submitCommentBtn">ثبت نظر</button>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>

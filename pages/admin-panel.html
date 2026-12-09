@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پنل مدیریت (ادمین)</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        body { font-family: 'Vazirmatn', sans-serif; background-color: #f8f9fa; }
+        .sidebar { background-color: #fff; min-height: 100vh; box-shadow: -2px 0 10px rgba(0,0,0,0.05); }
+        .nav-link { color: #333; font-weight: 500; margin-bottom: 5px; border-radius: 8px; }
+        .nav-link:hover, .nav-link.active { background-color: #e9ecef; color: #0d6efd; }
+        .stat-card { border: none; border-radius: 12px; }
+    </style>
+</head>
+<body>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- سایدبار ادمین -->
+            <nav class="col-md-3 col-lg-2 d-md-block sidebar py-4 bg-dark">
+                <div class="position-sticky">
+                    <h5 class="text-center text-white mb-4 fw-bold">🛡️ پنل مدیریت</h5>
+                  <ul class="nav flex-column px-3">
+    <li class="nav-item">
+        <a class="nav-link text-white active bg-primary" href="admin-panel.html">داشبورد مدیریت</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link text-white" href="admin-users.html">مدیریت کاربران</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link text-white" href="admin-categories.html">مدیریت دسته‌بندی‌ها</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link text-white mt-3" href="../index.html">خروج از سیستم</a>
+    </li>
+</ul>
+                </div>
+            </nav>
+
+            <!-- محتوای اصلی -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+                
+                <h1 class="h2 text-primary fw-bold mb-4 border-bottom pb-3">گزارش‌های آماری سامانه</h1>
+
+                <!-- کارت‌های آماری -->
+                <div class="row mb-5">
+                    <div class="col-md-4 mb-3">
+                        <div class="card stat-card shadow-sm p-4 bg-primary text-white">
+                            <h5 class="card-title">تعداد کل کاربران</h5>
+                            <h2 class="fw-bold mb-0" id="totalUsers">0</h2>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card stat-card shadow-sm p-4 bg-success text-white">
+                            <h5 class="card-title">تعداد کل مقالات</h5>
+                            <h2 class="fw-bold mb-0" id="totalArticles">0</h2>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card stat-card shadow-sm p-4 bg-warning text-dark">
+                            <h5 class="card-title">تعداد کل نظرات</h5>
+                            <h2 class="fw-bold mb-0" id="totalComments">0</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- مدیریت کاربران -->
+                 <!-- بخش گزارش‌های آماری -->
+<div class="row mb-5">
+    <!-- گزارش کاربران فعال -->
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-header bg-white fw-bold text-primary">گزارش کاربران فعال (بیشترین مقالات)</div>
+            <div class="card-body p-0">
+                <ul class="list-group list-group-flush" id="activeUsersReport">
+                    <!-- با جاوااسکریپت پر می‌شود -->
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- گزارش دسته‌بندی‌ها -->
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-header bg-white fw-bold text-success">تعداد مقالات در هر دسته‌بندی</div>
+            <div class="card-body" id="categoriesReport">
+                <!-- با جاوااسکریپت پر می‌شود -->
+            </div>
+        </div>
+    </div>
+</div>
+            
+<!-- ردیف دوم گزارش‌ها -->
+<div class="row mb-5 mt-2">
+    <!-- گزارش اشتراک‌گذاری‌ها -->
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-header bg-white fw-bold text-info">گزارش اشتراک‌گذاری‌ها </div>
+            <div class="card-body text-center">
+                <h5 class="mb-3">تعداد کل اشتراک‌گذاری‌ها</h5>
+                <h2 class="text-info fw-bold display-4" id="totalSharesCount">0</h2>
+                <hr>
+                <p class="text-muted small">بیشترین اشتراک‌گذاری:</p>
+                <div id="topSharedArticle" class="fw-bold">-</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- گزارش نظرات و بازخوردها -->
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-header bg-white fw-bold text-warning">گزارش نظرات </div>
+           <div class="card-body">
+    <h5 class="mb-3 text-center">تعداد کل نظرات</h5>
+    <h2 class="text-warning fw-bold display-4 text-center mb-4" id="totalCommentsCount">0</h2>
+    <hr>
+   <input type="text" id="adminCommentSearch" class="form-control mb-2 form-control-sm" placeholder="جستجو در متن نظرات یا نام کاربر...">
+    <ul class="list-group list-group-flush" id="commentsManagementList" style="max-height: 200px; overflow-y: auto;">
+        <!-- نظرات با جاوااسکریپت لود میشن -->
+    </ul>
+</div>
+        </div>
+    </div>
+
+    <!-- گزارش وضعیت مطالعه -->
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-header bg-white fw-bold text-secondary">گزارش وضعیت مطالعه </div>
+            <div class="card-body">
+                <p class="text-muted small mb-3">توزیع وضعیت مطالعه در بین تمام کاربران:</p>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-between align-items-center bg-transparent px-0">
+                        در صف مطالعه
+                        <span class="badge bg-primary rounded-pill" id="statusToReadCount">0</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center bg-transparent px-0">
+                        در حال مطالعه
+                        <span class="badge bg-warning text-dark rounded-pill" id="statusInProgressCount">0</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center bg-transparent px-0">
+                        تمام‌شده
+                        <span class="badge bg-success rounded-pill" id="statusCompletedCount">0</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>

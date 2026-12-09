@@ -1,0 +1,326 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "fullName": "علی محمدی",
+      "email": "hananeh@example.com",
+      "password": "123456",
+      "role": "researcher",
+      "createdAt": "2026-01-10",
+      "isActive": true
+    },
+    {
+      "id": 2,
+      "fullName": "سارا رضایی",
+      "email": "ali@example.com",
+      "password": "123456",
+      "role": "researcher",
+      "createdAt": "2026-01-12",
+      "isActive": true
+    },
+    {
+      "id": 3,
+      "fullName": "عاطفه محمدی",
+      "email": "sara@example.com",
+      "password": "123456",
+      "role": "researcher",
+      "createdAt": "2026-01-15",
+      "isActive": true
+    },
+    {
+      "id": 4,
+      "fullName": "مدیر سامانه",
+      "email": "admin@example.com",
+      "password": "123456",
+      "role": "admin",
+      "createdAt": "2026-01-01",
+      "isActive": true
+    }
+  ],
+
+  "categories": [
+    {
+      "id": 1,
+      "name": "هوش مصنوعی",
+      "description": "مقالات مرتبط با هوش مصنوعی و یادگیری ماشین"
+    },
+    {
+      "id": 2,
+      "name": "علوم کامپیوتر",
+      "description": "مقالات مرتبط با فناوری اطلاعات و علوم کامپیوتر"
+    },
+    {
+      "id": 3,
+      "name": "پزشکی",
+      "description": "مقالات علمی حوزه پزشکی و سلامت"
+    },
+    {
+      "id": 4,
+      "name": "مهندسی",
+      "description": "مقالات مرتبط با رشته های مهندسی"
+    },
+    {
+      "id": 5,
+      "name": "علوم انسانی",
+      "description": "مقالات پژوهشی علوم انسانی"
+    }
+  ],
+
+  "articles": [
+    {
+      "id": 1,
+      "title": "Artificial Intelligence in Education",
+      "authors": ["John Smith", "Mary Johnson"],
+      "year": 2024,
+      "doi": "10.1000/ai.2024.001",
+      "categoryId": 1,
+      "ownerId": 1,
+      "abstract": "بررسی کاربرد هوش مصنوعی در بهبود فرایند آموزش و یادگیری.",
+      "link": "https://example.com/article1",
+      "file": "article1.pdf",
+      "createdAt": "2026-01-20"
+    },
+    {
+      "id": 2,
+      "title": "Machine Learning Methods",
+      "authors": ["David Brown", "Robert Wilson"],
+      "year": 2023,
+      "doi": "10.1000/ml.2023.002",
+      "categoryId": 1,
+      "ownerId": 2,
+      "abstract": "بررسی روش های مختلف یادگیری ماشین و کاربردهای آن.",
+      "link": "https://example.com/article2",
+      "file": "article2.pdf",
+      "createdAt": "2026-01-22"
+    },
+    {
+      "id": 3,
+      "title": "Modern Web Development",
+      "authors": ["Michael Green"],
+      "year": 2022,
+      "doi": "10.1000/web.2022.003",
+      "categoryId": 2,
+      "ownerId": 1,
+      "abstract": "بررسی فناوری های جدید توسعه وب و طراحی رابط کاربری.",
+      "link": "https://example.com/article3",
+      "file": "article3.pdf",
+      "createdAt": "2026-01-25"
+    },
+    {
+      "id": 4,
+      "title": "Digital Health Technologies",
+      "authors": ["Emily White", "James Lee"],
+      "year": 2024,
+      "doi": "10.1000/health.2024.004",
+      "categoryId": 3,
+      "ownerId": 3,
+      "abstract": "بررسی نقش فناوری های دیجیتال در ارتقای خدمات سلامت.",
+      "link": "https://example.com/article4",
+      "file": "article4.pdf",
+      "createdAt": "2026-02-01"
+    },
+    {
+      "id": 5,
+      "title": "The Future of Engineering",
+      "authors": ["William Taylor"],
+      "year": 2023,
+      "doi": "10.1000/eng.2023.005",
+      "categoryId": 4,
+      "ownerId": 2,
+      "abstract": "بررسی فناوری های نوین و آینده رشته های مهندسی.",
+      "link": "https://example.com/article5",
+      "file": "article5.pdf",
+      "createdAt": "2026-02-05"
+    },
+    {
+      "id": 6,
+      "title": "Social Media and Human Behavior",
+      "authors": ["Sophia Martin"],
+      "year": 2022,
+      "doi": "10.1000/social.2022.006",
+      "categoryId": 5,
+      "ownerId": 3,
+      "abstract": "مطالعه تاثیر شبکه های اجتماعی بر رفتار انسان.",
+      "link": "https://example.com/article6",
+      "file": "article6.pdf",
+      "createdAt": "2026-02-08"
+    }
+  ],
+  "readingLists": [
+    {
+      "id": 1,
+      "userId": 1,
+      "articleId": 1,
+      "status": "completed",
+      "addedAt": "2026-01-21",
+      "updatedAt": "2026-02-01"
+    },
+    {
+      "id": 2,
+      "userId": 1,
+      "articleId": 3,
+      "status": "in_progress",
+      "addedAt": "2026-01-26",
+      "updatedAt": "2026-02-03"
+    },
+    {
+      "id": 3,
+      "userId": 1,
+      "articleId": 2,
+      "status": "to_read",
+      "addedAt": "2026-02-02",
+      "updatedAt": "2026-02-02"
+    },
+    {
+      "id": 4,
+      "userId": 2,
+      "articleId": 2,
+      "status": "in_progress",
+      "addedAt": "2026-01-23",
+      "updatedAt": "2026-02-04"
+    },
+    {
+      "id": 5,
+      "userId": 2,
+      "articleId": 5,
+      "status": "to_read",
+      "addedAt": "2026-02-06",
+      "updatedAt": "2026-02-06"
+    },
+    {
+      "id": 6,
+      "userId": 3,
+      "articleId": 4,
+      "status": "completed",
+      "addedAt": "2026-02-02",
+      "updatedAt": "2026-02-10"
+    },
+    {
+      "id": 7,
+      "userId": 3,
+      "articleId": 6,
+      "status": "in_progress",
+      "addedAt": "2026-02-09",
+      "updatedAt": "2026-02-12"
+    }
+  ],
+
+  "summaries": [
+    {
+      "id": 1,
+      "articleId": 1,
+      "userId": 1,
+      "title": "خلاصه مقاله هوش مصنوعی در آموزش",
+      "content": "این مقاله به بررسی کاربرد هوش مصنوعی در محیط های آموزشی می پردازد. استفاده از ابزارهای هوشمند می تواند کیفیت یادگیری را افزایش دهد و آموزش را متناسب با نیاز هر دانشجو تنظیم کند.",
+      "attachment": null,
+      "createdAt": "2026-02-01",
+      "updatedAt": "2026-02-03"
+    },
+    {
+      "id": 2,
+      "articleId": 2,
+      "userId": 2,
+      "title": "خلاصه روش های یادگیری ماشین",
+      "content": "این مقاله الگوریتم های مختلف یادگیری ماشین را معرفی کرده و کاربرد آن ها در تحلیل داده ها را توضیح می دهد.",
+      "attachment": "summary-2.pdf",
+      "createdAt": "2026-02-04",
+      "updatedAt": "2026-02-04"
+    },
+    {
+      "id": 3,
+      "articleId": 4,
+      "userId": 3,
+      "title": "خلاصه فناوری های سلامت دیجیتال",
+      "content": "این پژوهش تاثیر فناوری های دیجیتال بر بهبود خدمات پزشکی و افزایش کیفیت مراقبت از بیماران را بررسی می کند.",
+      "attachment": null,
+      "createdAt": "2026-02-10",
+      "updatedAt": "2026-02-11"
+    }
+  ],
+
+  "notes": [
+    {
+      "id": 1,
+      "articleId": 1,
+      "userId": 1,
+      "content": "نکته مهم: کاربرد هوش مصنوعی در آموزش شخصی سازی شده بسیار قابل توجه است.",
+      "createdAt": "2026-02-01"
+    },
+    {
+      "id": 2,
+      "articleId": 3,
+      "userId": 1,
+      "content": "باید درباره چارچوب های طراحی واکنشگرا بیشتر مطالعه کنم.",
+      "createdAt": "2026-02-04"
+    },
+    {
+      "id": 3,
+      "articleId": 2,
+      "userId": 2,
+      "content": "مقایسه الگوریتم های یادگیری نظارت شده و بدون نظارت اهمیت دارد.",
+      "createdAt": "2026-02-05"
+    }
+  ],
+
+  "shares": [
+    {
+      "id": 1,
+      "articleId": 1,
+      "ownerId": 1,
+      "receiverId": 2,
+      "sharedAt": "2026-02-05"
+    },
+    {
+      "id": 2,
+      "articleId": 3,
+      "ownerId": 1,
+      "receiverId": 3,
+      "sharedAt": "2026-02-07"
+    },
+    {
+      "id": 3,
+      "articleId": 2,
+      "ownerId": 2,
+      "receiverId": 1,
+      "sharedAt": "2026-02-08"
+    },
+    {
+      "id": 4,
+      "articleId": 4,
+      "ownerId": 3,
+      "receiverId": 1,
+      "sharedAt": "2026-02-12"
+    }
+  ],
+
+  "comments": [
+    {
+      "id": 1,
+      "articleId": 1,
+      "userId": 2,
+      "content": "مقاله بسیار مفیدی است و کاربردهای خوبی برای آموزش ارائه می دهد.",
+      "createdAt": "2026-02-06"
+    },
+    {
+      "id": 2,
+      "articleId": 1,
+      "userId": 1,
+      "content": "ممنون از بازخورد شما. بخش مربوط به آموزش شخصی سازی شده بسیار جالب است.",
+      "createdAt": "2026-02-07"
+    },
+    {
+      "id": 3,
+      "articleId": 3,
+      "userId": 3,
+      "content": "مطالب مربوط به طراحی واکنشگرا کاربردی و قابل استفاده هستند.",
+      "createdAt": "2026-02-09"
+    },
+    {
+      "id": 4,
+      "articleId": 2,
+      "userId": 1,
+      "content": "مقایسه الگوریتم ها می توانست با مثال های بیشتری همراه باشد.",
+      "createdAt": "2026-02-10"
+    }
+  ]
+}
