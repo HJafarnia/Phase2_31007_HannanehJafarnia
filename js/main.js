@@ -9,7 +9,7 @@ document.addEventListener("DOMContentLoaded", function() {
             const passwordInput = document.getElementById("password").value.trim();
             const messageBox = document.getElementById("loginMessage");
             
-            fetch("../data.json")
+            fetch("https://hjafarnia.github.io/Phase2_web/data.json")
                 .then(response => response.json())
                 .then(data => {
                     let user = data.users.find(u => u.email === emailInput && u.password === passwordInput);
@@ -73,7 +73,7 @@ document.addEventListener("DOMContentLoaded", function() {
         
         welcomeMessage.innerText = "سلام، کاربر گرامی خوش آمدید!";
 
-        fetch("../data.json")
+        fetch("https://hjafarnia.github.io/Phase2_web/data.json")
             .then(response => response.json())
             .then(data => {
                 const userReadingList = data.readingLists.filter(item => item.userId === loggedInUser.id);
@@ -146,7 +146,7 @@ document.addEventListener("DOMContentLoaded", function() {
             });
         }
 
-        fetch("../data.json")
+        fetch("https://hjafarnia.github.io/Phase2_web/data.json")
             .then(response => response.json())
             .then(data => {
                 let savedArticles = JSON.parse(localStorage.getItem("newSavedArticles")) || [];
@@ -219,7 +219,7 @@ document.addEventListener("DOMContentLoaded", function() {
         if (!articleId) {
             articleTitle.innerText = "مقاله‌ای انتخاب نشده است.";
         } else {
-            fetch("../data.json")
+            fetch("https://hjafarnia.github.io/Phase2_web/data.json")
                 .then(response => response.json())
                 .then(data => {
                     let article = data.articles.find(a => a.id === articleId);
@@ -341,7 +341,7 @@ const totalUsers = document.getElementById("totalUsers");
 
 // اگر در یکی از صفحات پنل ادمین هستیم
 if (usersTable || totalUsers) {
-    fetch("../data.json")
+    fetch("https://hjafarnia.github.io/Phase2_web/data.json")
         .then(response => response.json())
         .then(data => {
             const newUsers = JSON.parse(localStorage.getItem("newRegisteredUsers")) || [];
@@ -553,7 +553,7 @@ if (document.getElementById("statusToReadCount")) {
     // ================= 7. کدهای صفحه مدیریت دسته‌بندی‌ها (admin-categories.html) =================
     const categoriesListAdmin = document.getElementById("categoriesList");
     if (categoriesListAdmin) {
-        fetch("../data.json")
+        fetch("https://hjafarnia.github.io/Phase2_web/data.json")
             .then(res => res.json())
             .then(data => {
                 categoriesListAdmin.innerHTML = "";
@@ -580,7 +580,7 @@ if (document.getElementById("statusToReadCount")) {
         const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
         if (!loggedInUser) window.location.href = "login.html";
 
-        fetch("../data.json")
+        fetch("https://hjafarnia.github.io/Phase2_web/data.json")
             .then(res => res.json())
             .then(data => {
                 const userReadingList = data.readingLists.filter(item => item.userId === loggedInUser.id);
@@ -621,7 +621,7 @@ if (document.getElementById("statusToReadCount")) {
         const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
         if (!loggedInUser) window.location.href = "login.html";
 
-        fetch("../data.json")
+        fetch("https://hjafarnia.github.io/Phase2_web/data.json")
             .then(res => res.json())
             .then(data => {
                 const savedArticles = JSON.parse(localStorage.getItem("newSavedArticles")) || [];
@@ -656,7 +656,7 @@ if (document.getElementById("statusToReadCount")) {
         const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
         if (!loggedInUser) window.location.href = "login.html";
 
-        fetch("../data.json")
+        fetch("https://hjafarnia.github.io/Phase2_web/data.json")
             .then(res => res.json())
             .then(data => {
                 const receivedShares = data.shares ? data.shares.filter(s => s.receiverId === loggedInUser.id) : [];
